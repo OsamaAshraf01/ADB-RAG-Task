@@ -1,0 +1,13 @@
+1200 normalized vectors, dim=32, 10 queries, k=10, M=16
+method      ef    mean recall@10     mean ms/query
+exact        -             1.000             0.066
+hnsw        10             0.590             0.151
+hnsw        50             0.950             0.444
+
+HNSW trace for query 0 (ef=50):
+  entry point: 520 (max layer 3)
+  layer transitions:
+    layer 3: 520 -> 520 (distance 1.156824)
+    layer 2: 520 -> 254 (distance 0.778687)
+    layer 1: 254 -> 902 (distance 0.636777)
+  final candidates (top 10 of 50): [508, 270, 403, 784, 899, 1029, 299, 634, 1033, 975]

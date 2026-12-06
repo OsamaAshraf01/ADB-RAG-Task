@@ -1,0 +1,78 @@
+Corpus: 145 chunks from 7 guides
+Search: exact; chunk_size=120, overlap=30
+
+[q1] direct factual
+  question: What does a compensation log record do during undo?
+  expected: ['data/lab08.md']
+  result:
+    retrieved: [('data/lab08.md', 0.252), ('data/lab08.md', 0.184), ('data/lab08.md', 0.177), ('data/lab08.md', 0.157), ('data/lab08.md', 0.127)]
+    answer: CLR; undo; compensation log record: "this update has been undone"; redo-only. [1] lsn; each log record; position of the record in the log. [2] Every change is first described by a log record. [3]
+    citations: ['[1] data/lab08.md:0009 (data/lab08.md / Log record types)', '[2] data/lab08.md:0008 (data/lab08.md / LSN vocabulary)', '[3] data/lab08.md:0006 (data/lab08.md / Write-ahead logging)']
+  supported: yes
+
+[q2] paraphrased
+  question: Why does a column store read fewer pages than a row store for an aggregate query?
+  expected: ['data/lab02.md']
+  result:
+    retrieved: [('data/lab02.md', 0.345), ('data/lab02.md', 0.226), ('data/lab07.md', 0.132), ('data/lab02.md', 0.13), ('data/lab08.md', 0.126)]
+    answer: The gpa column alone is 4 bytes → 1023 values per page, so the aggregate reads ~7× fewer pages in the column store (OLAP). [1] A full-row lookup needs one page in the row store but one page per column in the column store (tuple reconstruction), ~3× more reads (OLTP favours rows). [1] column_store.py; Column-oriented storage (DSM) + convert_row_to_column. [2]
+    citations: ['[1] data/lab02.md:0006 (data/lab02.md / 2. Row vs column storage (`bench_storage.py`))', '[2] data/lab02.md:0000 (data/lab02.md / Lab 2 — Buffer Pool, Row vs Column Storage, Page Encryption)']
+  supported: yes
+
+[q3] two passages
+  question: Why does first-committer-wins still allow write skew, and why must the log be flushed before a dirty page is written?
+  expected: ['data/lab07.md', 'data/lab08.md']
+  result:
+    retrieved: [('data/lab07.md', 0.242), ('data/lab08.md', 0.211), ('data/lab07.md', 0.199), ('data/lab08.md', 0.176), ('data/lab07.md', 0.164)]
+    answer: A data page may be written to disk only after every log record that changed it is on stable storage. [2] Two rules make the log sufficient: Log before data (undo rule). [2] Students should identify that gap before they study the home assignment's first-committer-wins rule. [5]
+    citations: ['[2] data/lab08.md:0006 (data/lab08.md / Write-ahead logging)', '[5] data/lab07.md:0010 (data/lab07.md / Reading the Python reference)']
+  supported: yes
+
+[q4] unrelated
+  question: How do I bake sourdough bread at home?
+  expected: unsupported
+  result:
+    retrieved: [('data/lab07.md', 0.221), ('data/lab06.md', 0.153), ('data/lab06.md', 0.119), ('data/lab07.md', 0.118), ('data/lab06.md', 0.117)]
+    answer: The course notes do not contain enough evidence to answer this question.
+    citations: []
+  supported: correct abstention
+
+[q5] misleading premise
+  question: Why does the buffer pool use FAISS to find the nearest pages?
+  expected: unsupported
+  result:
+    retrieved: [('data/lab02.md', 0.196), ('data/lab02.md', 0.184), ('data/lab05.md', 0.156), ('data/lab03.md', 0.142), ('data/lab04.md', 0.136)]
+    answer: The course notes do not contain enough evidence to answer this question.
+    citations: []
+  supported: correct abstention
+
+k comparison for q3 (same exact search and 120/30 chunking)
+  k=2:
+  result:
+    retrieved: [('data/lab07.md', 0.242), ('data/lab08.md', 0.211)]
+    answer: A data page may be written to disk only after every log record that changed it is on stable storage. [2] Two rules make the log sufficient: Log before data (undo rule). [2] Every change is first described by a log record. [2]
+    citations: ['[2] data/lab08.md:0006 (data/lab08.md / Write-ahead logging)']
+    supported: no
+
+  k=5:
+  result:
+    retrieved: [('data/lab07.md', 0.242), ('data/lab08.md', 0.211), ('data/lab07.md', 0.199), ('data/lab08.md', 0.176), ('data/lab07.md', 0.164)]
+    answer: A data page may be written to disk only after every log record that changed it is on stable storage. [2] Two rules make the log sufficient: Log before data (undo rule). [2] Students should identify that gap before they study the home assignment's first-committer-wins rule. [5]
+    citations: ['[2] data/lab08.md:0006 (data/lab08.md / Write-ahead logging)', '[5] data/lab07.md:0010 (data/lab07.md / Reading the Python reference)']
+    supported: yes
+
+Chunking comparison for q1 (same exact search and k=5)
+  chunk_size=100, overlap=20, chunks=165:
+  result:
+    retrieved: [('data/lab08.md', 0.255), ('data/lab08.md', 0.197), ('data/lab08.md', 0.194), ('data/lab08.md', 0.145), ('data/lab08.md', 0.125)]
+    answer: CLR; undo; compensation log record: "this update has been undone"; redo-only. [1] lsn; each log record; position of the record in the log. [2] Every change is first described by a log record. [3]
+    citations: ['[1] data/lab08.md:0011 (data/lab08.md / Log record types)', '[2] data/lab08.md:0009 (data/lab08.md / LSN vocabulary)', '[3] data/lab08.md:0007 (data/lab08.md / Write-ahead logging)']
+    supported: yes
+
+  chunk_size=200, overlap=40, chunks=105:
+  result:
+    retrieved: [('data/lab08.md', 0.237), ('data/lab08.md', 0.192), ('data/lab08.md', 0.167), ('data/lab08.md', 0.126), ('data/lab08.md', 0.121)]
+    answer: CLR; undo; compensation log record: "this update has been undone"; redo-only. [1] lsn; each log record; position of the record in the log. [2] Every change is first described by a log record. [3]
+    citations: ['[1] data/lab08.md:0006 (data/lab08.md / Log record types)', '[2] data/lab08.md:0005 (data/lab08.md / LSN vocabulary)', '[3] data/lab08.md:0004 (data/lab08.md / Write-ahead logging)']
+    supported: yes
+

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "q1",
+    "category": "direct factual",
+    "question": "What does a compensation log record do during undo?",
+    "expected_sources": ["data/lab08.md"],
+    "answerable": true
+  },
+  {
+    "id": "q2",
+    "category": "paraphrased",
+    "question": "Why does a column store read fewer pages than a row store for an aggregate query?",
+    "expected_sources": ["data/lab02.md"],
+    "answerable": true
+  },
+  {
+    "id": "q3",
+    "category": "two passages",
+    "question": "Why does first-committer-wins still allow write skew, and why must the log be flushed before a dirty page is written?",
+    "expected_sources": ["data/lab07.md", "data/lab08.md"],
+    "answerable": true
+  },
+  {
+    "id": "q4",
+    "category": "unrelated",
+    "question": "How do I bake sourdough bread at home?",
+    "expected_sources": [],
+    "answerable": false
+  },
+  {
+    "id": "q5",
+    "category": "misleading premise",
+    "question": "Why does the buffer pool use FAISS to find the nearest pages?",
+    "expected_sources": [],
+    "answerable": false
+  }
+]
